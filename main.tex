@@ -1,0 +1,139 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Classicthesis Typographic Thesis
+% LaTeX Template
+% Version 1.4 (1/1/16)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% André Miede (http://www.miede.de) with commenting modifications by:
+% Vel (vel@LaTeXTemplates.com)
+%
+% License:
+% GNU General Public License (v2)
+%
+% General Tips:
+% 1) Make sure to edit the classicthesis-config.file
+% 2) New enumeration (A., B., C., etc in small caps): \begin{aenumerate} \end{aenumerate}
+% 3) For margin notes: \marginpar or \graffito{}
+% 4) Do not use bold fonts in this style, it is designed around them
+% 5) Use tables as in the examples
+% 6) See classicthesis-preamble.sty for useful commands
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+% Os parâmetros "oneside" e "openany" fazem com que não hajam páginas em branco na impressão 
+\documentclass[
+		oneside,openany,titlepage,numbers=noenddot,headinclude,%headlines,
+	 	footinclude=true,
+		dottedtoc, % Make page numbers in the table of contents flushed right with dots leading to them
+		BCOR=5mm,paper=a4,fontsize=11pt, % Binding correction, paper type and font size
+		portuguese, % Languages, change this to your language(s)
+		]{scrreprt} 
+                
+% Includes the file which contains all the document configurations and packages - make sure to edit this file
+\input{classicthesis-config}
+
+% Espaçamento entre linhas
+\usepackage{setspace}
+
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ left=30mm,
+ right=20mm, % O correto seria 20mm
+ top=30mm,
+ bottom=30mm
+}
+
+% Mathematical tools (apenas os necessários para manter a limpeza)
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsmath}
+
+% Tabelas
+\usepackage{booktabs}
+
+%Legendas
+\usepackage[labelfont=bf,textfont=it]{caption}
+
+% Permite o uso de estruturas enumerativas
+\usepackage{enumitem}
+
+% Float figures
+\usepackage{float}
+
+% Caracteres unicode
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc} % Adicionado para melhor codificação de fontes
+
+% Comando para alterar a fonte de todo o trabalho
+\renewcommand{\familydefault}{cmr}
+
+% Identação na primeira linha
+\setlength{\parindent}{3em}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]{\huge}{\thechapter}{1em}{}
+\titlespacing{\chapter}{0pt}{0pt}{1cm}
+
+% Pacotes ABNT para Referências (se for o caso, mas mantido o \begin{thebibliography} por simplicidade)
+%\usepackage[num]{abntex2cite} 
+%\renewcommand{\bibname}{REFERÊNCIAS} % Mudar o nome do título
+
+\begin{document}
+
+\frenchspacing % Reduces space after periods to make text more compact
+
+\raggedbottom % Makes all pages the height of the text on that page
+
+\selectlanguage{portuguese} % Select your default language
+
+\pagenumbering{roman} % Roman page numbering prior to the start of the thesis content (i, ii, iii, etc)
+
+\pagestyle{plain} % Suppress headers for the pre-content pages
+
+%----------------------------------------------------------------------------------------
+%	PRE-CONTENT THESIS PAGES
+%----------------------------------------------------------------------------------------
+
+% Seu conteúdo da Titlepage e Contracapa (adaptado para Titlepage e Backcover do modelo)
+\include{FrontBackMatter/Titlepage} 
+\include{FrontBackMatter/Backcover} 
+
+% As próximas páginas foram comentadas, pois não estavam no seu relatório original
+%\include{FrontBackMatter/Dedication} 
+%\include{FrontBackMatter/Abstract} 
+%\include{FrontBackMatter/Acknowledgments} 
+
+\pagestyle{scrheadings} % Show chapter titles as headings
+
+% Tabela de Conteúdo (Índice)
+\include{FrontBackMatter/Contents} 
+
+\pagenumbering{arabic} % Arabic page numbering for thesis content (1, 2, 3, etc)
+
+%----------------------------------------------------------------------------------------
+%	THESIS CONTENT - CHAPTERS
+%----------------------------------------------------------------------------------------
+
+% Conteúdo dos Capítulos
+\include{Chapters/Introduction} 
+\include{Chapters/Development} % Usado no lugar de Objectives/Theory/Methodology/Results/Conclusions para manter a estrutura original do seu conteúdo em um único arquivo de desenvolvimento
+\include{Chapters/Conclusion} 
+
+%----------------------------------------------------------------------------------------
+%	POST-CONTENT THESIS PAGES
+%----------------------------------------------------------------------------------------
+\include{FrontBackMatter/Bibliography} % Referências
+% A Timeline foi comentada, pois não havia conteúdo dela no seu relatório original
+%\include{FrontBackMatter/Timeline} 
+
+%----------------------------------------------------------------------------------------
+
+\end{document}
